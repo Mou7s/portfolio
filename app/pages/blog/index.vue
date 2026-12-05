@@ -67,14 +67,28 @@ const resolveBlogLink = (path: string) => {
             v-bind="post"
             :ui="{
               root: 'md:grid md:grid-cols-2 group overflow-visible transition-all duration-300',
-              image:
-                'group-hover/blog-post:scale-105 rounded-lg shadow-lg border-4 border-muted ring-2 ring-default',
               header:
                 index % 2 === 0
                   ? 'sm:-rotate-1 overflow-visible'
                   : 'sm:rotate-1 overflow-visible',
             }"
-          />
+          >
+            <template #header>
+              <UColorModeImage
+                v-if="post.imageDark"
+                :light="post.image"
+                :dark="post.imageDark"
+                :alt="post.title"
+                class="object-cover w-full h-full transform transition-transform duration-200 group-hover/blog-post:scale-105 rounded-lg shadow-lg border-4 border-muted ring-2 ring-default"
+              />
+              <img
+                v-else
+                :src="post.image"
+                :alt="post.title"
+                class="object-cover w-full h-full transform transition-transform duration-200 group-hover/blog-post:scale-105 rounded-lg shadow-lg border-4 border-muted ring-2 ring-default"
+              >
+            </template>
+          </UBlogPost>
         </Motion>
       </UBlogPosts>
     </UPageSection>

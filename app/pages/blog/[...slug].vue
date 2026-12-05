@@ -98,10 +98,18 @@ const formatDate = (dateInput: string | Date) => {
               {{ $t('blog.min_read', { minutes: page.minRead }) }}
             </span>
           </div>
+          <UColorModeImage
+            v-if="page.imageDark"
+            :light="page.image"
+            :dark="page.imageDark"
+            :alt="page.title"
+            class="rounded-lg w-full aspect-video object-cover object-center"
+          />
           <img
+            v-else
             :src="page.image"
             :alt="page.title"
-            class="rounded-lg w-full aspect-[1200/630] object-cover object-center border border-default"
+            class="rounded-lg w-full aspect-video object-cover object-center"
           >
           <h1 class="text-4xl text-center font-medium max-w-3xl mx-auto mt-4">
             {{ page.title }}

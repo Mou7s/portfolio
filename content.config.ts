@@ -102,6 +102,7 @@ export default defineContentConfig({
         minRead: z.number(),
         date: z.date(),
         image: z.string().nonempty().editor({ input: 'media' }),
+        imageDark: z.string().optional(),
         author: createAuthorSchema()
       })
     }),
