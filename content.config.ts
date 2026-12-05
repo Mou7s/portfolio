@@ -21,6 +21,20 @@ const createButtonSchema = () => z.object({
   target: z.enum(['_blank', '_self']).optional()
 })
 
+const createImageSchema = () => z.object({
+  src: z.string().editor({ input: 'media' }),
+  alt: z.string()
+})
+
+const createAuthorSchema = () => z.object({
+  name: z.string(),
+  description: z.string().optional(),
+  username: z.string().optional(),
+  twitter: z.string().optional(),
+  to: z.string().optional(),
+  avatar: createImageSchema().optional()
+})
+
 export default defineContentConfig({
   collections: {
     index: defineCollection({
@@ -81,10 +95,21 @@ export default defineContentConfig({
         sort: z.number().optional()
       })
     }),
+    blog: defineCollection({
+      type: 'page',
+      source: '**/blog/*.md',
+      schema: z.object({
+        minRead: z.number(),
+        date: z.date(),
+        image: z.string().nonempty().editor({ input: 'media' }),
+        author: createAuthorSchema()
+      })
+    }),
     pages: defineCollection({
       type: 'page',
       source: [
-        { include: '**/projects.yml' }
+        { include: '**/projects.yml' },
+        { include: '**/blog.yml' }
       ],
       schema: z.object({
         seo: createSeoSchema(),

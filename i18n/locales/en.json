@@ -1,7 +1,8 @@
 {
   "nav": {
     "home": "Home",
-    "projects": "Projects"
+    "projects": "Projects",
+    "blog": "Blog"
   },
   "hero": {
     "available": "Available for new projects",
@@ -9,6 +10,12 @@
   },
   "footer": {
     "credits": "Built with Nuxt UI • © {year}"
+  },
+  "blog": {
+    "copy_link": "Copy link",
+    "link_copied": "Article link copied to clipboard",
+    "min_read": "{minutes} MIN READ",
+    "back_to_blog": "Blog"
   },
   "projects": {
     "view_project": "View Project",
